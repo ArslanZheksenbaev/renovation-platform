@@ -1,0 +1,28 @@
+spring:
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+
+  flyway:
+    clean-disabled: false
+
+
+kaspi:
+  webhook:
+    secret: "fake_kaspi_hmac_secret_for_development_12345"
+
+logging:
+  level:
+    kz.stroycheck: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.springframework.security: DEBUG
+
+# Set GOOGLE_AUTH_PROVIDER=google and the OAuth client variables to test with real Google.
+stroycheck:
+  auth:
+    google:
+      enabled: ${GOOGLE_AUTH_ENABLED:true}
+      provider: ${GOOGLE_AUTH_PROVIDER:google}
