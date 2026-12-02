@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Договор подряда / Мердігерлік шарт</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #333;
+            margin: 20px;
+        }
+        h1, h2, h3 {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .row {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .col {
+            display: table-cell;
+            width: 50%;
+            padding: 0 10px;
+            vertical-align: top;
+        }
+        .signatures {
+            margin-top: 40px;
+        }
+        p {
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+<h1>ДОГОВОР СТРОИТЕЛЬНОГО ПОДРЯДА / ҚҰРЫЛЫС МЕРДІГЕРЛІК ШАРТЫ</h1>
+<h2>№ <span th:text="${contract.number}">SC-2026-000001</span></h2>
+<p style="text-align: center;">
+    <span th:text="${contract.workCity}">г. Алматы</span>
+    &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;
+    <span th:text="${startDateFmt}">01.01.2024</span>
+</p>
+
+<div class="row">
+    <div class="col">
+        <p>
+            <strong th:text="${contract.customerFullName}">ФИО Заказчика</strong>, ИИН <span th:text="${contract.customerIin}">ИИН Заказчика</span>, 
+            именуемый(-ая) в дальнейшем «Заказчик», проживающий(-ая) по адресу: <span th:text="${contract.customerAddress}">Адрес</span>, 
+            тел. <span th:text="${contract.customerPhone}">Телефон</span>, с одной стороны, и
+        </p>
+    </div>
+    <div class="col">
+        <p>
+            <strong th:text="${contract.customerFullName}">Тапсырыс берушінің Аты-жөні</strong>, ЖСН <span th:text="${contract.customerIin}">ЖСН</span>, 
+            бұдан әрі «Тапсырыс беруші» деп аталатын, мекенжайы: <span th:text="${contract.customerAddress}">Мекенжай</span>, 
+            тел. <span th:text="${contract.customerPhone}">Телефон</span>, бір тараптан, және
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <p>
+            <strong th:text="${contract.brigadeCompanyName != null ? contract.brigadeCompanyName : 'ИП ' + contract.brigadeFullName}">ИП Подрядчик</strong>, 
+            ИИН <span th:text="${contract.brigadeIin}">ИИН Подрядчика</span>, 
+            именуемый(-ая) в дальнейшем «Подрядчик», тел. <span th:text="${contract.brigadePhone}">Телефон</span>, 
+            совместно именуемые «Стороны», заключили настоящий Договор о нижеследующем:
+        </p>
+    </div>
+    <div class="col">
+        <p>
+            <strong th:text="${contract.brigadeCompanyName != null ? contract.brigadeCompanyName : 'ЖК ' + contract.brigadeFullName}">ЖК Мердігер</strong>, 
+            ЖСН <span th:text="${contract.brigadeIin}">ЖСН Мердігер</span>, 
+            бұдан әрі «Мердігер» деп аталатын, тел. <span th:text="${contract.brigadePhone}">Телефон</span>, 
+            бірлесіп «Тараптар» деп аталатындар, осы Шартты төмендегі туралы жасасты:
+        </p>
+    </div>
+</div>
+
+<h3>1. ПРЕДМЕТ ДОГОВОРА / ШАРТТЫҢ МӘНІ</h3>
+<div class="row">
+    <div class="col">
+        <p>
+            1.1. Заказчик поручает, а Подрядчик принимает на себя обязательство выполнить строительные работы: 
+            <strong th:text="${contract.workDescription}">Описание работ</strong>.
+        </p>
+        <p>
+            1.2. Адрес объекта: <span th:text="${contract.workCity}">Город</span>, <span th:text="${contract.workAddress}">Адрес объекта</span>.
+        </p>
+    </div>
+    <div class="col">
+        <p>
+            1.1. Тапсырыс беруші тапсырады, ал Мердігер мынадай құрылыс жұмыстарын орындау міндеттемесін қабылдайды: 
+            <strong th:text="${contract.workDescription}">Жұмыс сипаттамасы</strong>.
+        </p>
+        <p>
+            1.2. Нысан мекенжайы: <span th:text="${contract.workCity}">Қала</span>, <span th:text="${contract.workAddress}">Нысан мекенжайы</span>.
+        </p>
+    </div>
+</div>
+
+<h3>2. СТОИМОСТЬ РАБОТ И СРОКИ / ЖҰМЫС ҚҰНЫ ЖӘНЕ МЕРЗІМДЕРІ</h3>
+<div class="row">
+    <div class="col">
+        <p>
+            2.1. Общая стоимость работ: <strong><span th:text="${totalAmountFmt}">1000</span> (<span th:text="${amountInWordsRu}">тысяча</span>) тенге</strong>.
+        </p>
+        <p>
+            2.2. Оплата производится поэтапно напрямую Подрядчику после принятия Заказчиком каждого этапа
+            (перевод Kaspi или банковский перевод). Платформа StroyCheck KZ не принимает и не хранит
+            денежные средства, а фиксирует факт оплаты и её получения.
+        </p>
+        <p>
+            2.2.1. Если Подрядчик в течение <strong th:text="${paymentAutoConfirmDays}">7</strong> календарных дней
+            с момента отметки Заказчика об оплате не подтвердил её получение и не сообщил о её отсутствии,
+            оплата считается полученной.
+        </p>
+        <p>
+            2.3. Сроки: с <strong th:text="${startDateFmt}">Начало</strong> по <strong th:text="${endDateFmt}">Конец</strong>.
+        </p>
+        <p>
+            2.4. Гарантийный срок: <strong><span th:text="${contract.warrantyMonths}">12</span> месяцев</strong>.
+        </p>
+        <p th:if="${penaltyPercentFmt != null}">
+            2.5. За просрочку сдачи этапа Подрядчик уплачивает неустойку в размере
+            <strong th:text="${penaltyPercentFmt}">0,5</strong>% от стоимости этапа за каждый день просрочки,
+            но не более 10% стоимости этапа.
+        </p>
+    </div>
+    <div class="col">
+        <p>
+            2.1. Жұмыстың жалпы құны: <strong><span th:text="${totalAmountFmt}">1000</span> (<span th:text="${amountInWordsKz}">мың</span>) теңге</strong>.
+        </p>
+        <p>
+            2.2. Төлем әр кезеңді Тапсырыс беруші қабылдағаннан кейін Мердігерге тікелей кезең-кезеңімен
+            жүргізіледі (Kaspi аударымы, банк аударымы немесе қолма-қол). StroyCheck KZ платформасы ақшаны
+            қабылдамайды және сақтамайды, тек төлем фактісін тіркейді.
+        </p>
+        <p>
+            2.2.1. Егер Мердігер Тапсырыс берушінің төлем туралы белгісінен кейін
+            <strong th:text="${paymentAutoConfirmDays}">7</strong> күнтізбелік күн ішінде төлемді алғанын растамаса
+            және оның жоқтығы туралы хабарламаса, төлем алынды деп есептеледі.
+        </p>
+        <p>
+            2.3. Мерзімдері: <strong th:text="${startDateFmt}">Басталуы</strong> - <strong th:text="${endDateFmt}">Аяқталуы</strong>.
+        </p>
+        <p>
+            2.4. Кепілдік мерзімі: <strong><span th:text="${contract.warrantyMonths}">12</span> ай</strong>.
+        </p>
+        <p th:if="${penaltyPercentFmt != null}">
+            2.5. Кезеңді тапсыру мерзімін өткізіп алғаны үшін Мердігер әр кешіктірілген күн үшін кезең құнының
+            <strong th:text="${penaltyPercentFmt}">0,5</strong>% мөлшерінде, бірақ кезең құнының 10%-нан аспайтын
+            тұрақсыздық айыбын төлейді.
+        </p>
+    </div>
+</div>
+
+<div th:if="${stages != null and !stages.isEmpty()}">
+    <h3>3. ЭТАПЫ И КРИТЕРИИ ПРИЁМКИ / КЕЗЕҢДЕР ЖӘНЕ ҚАБЫЛДАУ ӨЛШЕМДЕРІ</h3>
+    <p>
+        3.1. Этап считается принятым, когда Заказчик подтвердил выполнение каждого критерия приёмки
+        либо не ответил в течение 48 часов после сдачи этапа. /
+        Тапсырыс беруші әр қабылдау өлшемінің орындалуын растағанда немесе кезең тапсырылғаннан кейін
+        48 сағат ішінде жауап бермегенде кезең қабылданды деп есептеледі.
+    </p>
+    <div th:each="stage, iter : ${stages}">
+        <p><strong th:text="${'3.' + (iter.index + 2) + '. ' + stage.title() + ' — ' + stage.amountFmt() + ' тг'}">Этап</strong></p>
+        <ul>
+            <li th:each="criterion : ${stage.criteria()}" th:text="${criterion}">Критерий</li>
+        </ul>
+    </div>
+</div>
+
+<div th:if="${contract.specialConditions != null and !contract.specialConditions.isEmpty()}">
+    <hr/>
+    <h3>ОСОБЫЕ УСЛОВИЯ / ЕРЕКШЕ ШАРТТАР</h3>
+    <p th:text="${contract.specialConditions}"></p>
+    <hr/>
+</div>
+
+<div class="row signatures">
+    <div class="col">
+        <p><strong>ЗАКАЗЧИК:</strong></p>
+        <p th:text="${contract.customerFullName}">ФИО</p>
+        <p>ИИН/ЖСН: <span th:text="${contract.customerIin}">ИИН</span></p>
+        <div th:if="${contract.customerSignedAt != null}">
+            <p><i>Подписано SMS-кодом / SMS-кодпен қол қойылды</i></p>
+            <p th:text="${'Дата/Күні: ' + #temporals.format(contract.customerSignedAt, 'dd.MM.yyyy HH:mm')}">Дата</p>
+            <p th:text="${'Телефон: ' + customerPhoneMasked}">Телефон</p>
+        </div>
+        <p th:if="${contract.customerSignedAt == null}">Ожидает подписи / Қол күтілуде</p>
+    </div>
+    <div class="col">
+        <p><strong>ПОДРЯДЧИК:</strong></p>
+        <p th:text="${contract.brigadeCompanyName != null ? contract.brigadeCompanyName : contract.brigadeFullName}">ФИО/ИП</p>
+        <p>ИИН/ЖСН: <span th:text="${contract.brigadeIin}">ИИН</span></p>
+        <div th:if="${contract.brigadeSignedAt != null}">
+            <p><i>Подписано SMS-кодом / SMS-кодпен қол қойылды</i></p>
+            <p th:text="${'Дата/Күні: ' + #temporals.format(contract.brigadeSignedAt, 'dd.MM.yyyy HH:mm')}">Дата</p>
+            <p th:text="${'Телефон: ' + brigadePhoneMasked}">Телефон</p>
+        </div>
+        <p th:if="${contract.brigadeSignedAt == null}">Ожидает подписи / Қол күтілуде</p>
+    </div>
+</div>
+
+<div th:if="${signedCopy}" style="margin-top: 20px; font-size: 9px; color: #555;">
+    <p>
+        Договор № <span th:text="${contract.number}">SC</span>, редакция <span th:text="${contract.revision}">1</span>.
+        Подписан обеими сторонами одноразовыми SMS-кодами в приложении StroyCheck KZ.
+        SHA-256 документа, представленного на подпись / Қол қоюға ұсынылған құжаттың SHA-256:
+        <span th:text="${contract.pdfSha256}">hash</span>
+    </p>
+</div>
+<p style="font-size: 9px; color: #555;" th:unless="${signedCopy}">
+    Договор № <span th:text="${contract.number}">SC</span>, редакция <span th:text="${contract.revision}">1</span>.
+</p>
+
+</body>
+</html>
