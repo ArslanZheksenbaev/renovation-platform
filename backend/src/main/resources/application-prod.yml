@@ -1,0 +1,13 @@
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+logging:
+  level:
+    root: WARN
+    kz.stroycheck: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

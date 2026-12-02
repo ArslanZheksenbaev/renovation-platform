@@ -1,0 +1,260 @@
+server:
+  port: ${PORT:8081}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: stroycheck-backend
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      pool-name: StroyCheckHikariPool
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Almaty
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+        default_batch_fetch_size: 16
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    validate-on-migrate: true
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 5000ms
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: stroycheck-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+    time-zone: Asia/Almaty
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 60MB
+
+  task:
+    scheduling:
+      pool:
+        size: 5
+
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:25}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:dGhpc2lzYXN1cGVyc2VjcmV0a2V5Zm9yZGV2ZWxvcG1lbnRvbmx5}
+  access-token-expiry: 900        
+  refresh-token-expiry: 2592000   
+
+# Stage payments (TZ-1)
+stroycheck:
+  contracts:
+    # TZ-3: a milestone can be submitted only after the contract is FULLY_SIGNED
+    require-signed-for-work: ${CONTRACTS_REQUIRE_SIGNED_FOR_WORK:true}
+  phone:
+    # TZ-6: phone verification and change
+    change-cooldown: 30d
+    sms-per-phone-per-day: 5
+    email-code-ttl: 15m
+    reauth-max-failures: 5
+    reauth-window: 15m
+  milestones:
+    # Soft limits on how the order amount is split between milestones (orders with one milestone are not checked).
+    # The same limits apply to the brigade's counter-proposal of the split.
+    split:
+      enabled: ${MILESTONE_SPLIT_LIMITS_ENABLED:true}
+      max-share-percent: 60           # any milestone: at most 60% of the order amount
+      max-last-share-percent: 40      # last milestone: at most 40% ...
+      last-share-from-milestones: 3   # ... for orders with 3+ milestones
+      min-share-percent: 3            # any milestone: at least 3%
+  auth:
+    # TZ-5: sign-in with Google (authorization code + PKCE, the code is exchanged on the backend)
+    google:
+      enabled: ${GOOGLE_AUTH_ENABLED:false}
+      provider: ${GOOGLE_AUTH_PROVIDER:google}        # google | stub (stub is forbidden in the prod profile)
+      client-id: ${GOOGLE_OAUTH_CLIENT_ID:}
+      client-secret: ${GOOGLE_OAUTH_CLIENT_SECRET:}
+      redirect-uris: ${GOOGLE_OAUTH_REDIRECT_URIS:http://localhost:3000/auth/google/callback}
+      signup-ticket-ttl: 15m
+  responses:
+    # TZ-4: publication of orders, feed for brigades and responses; false disables publication and the feed
+    enabled: ${ORDER_RESPONSES_ENABLED:true}
+    publication-days: 14
+    max-per-order: 15
+    max-active-per-brigade: 20
+    feed-notifications-per-day: 10
+  design:
+    # TZ-9: interior design generation from a room photo
+    enabled: ${DESIGN_ENABLED:true}
+    # stub: no paid calls at all (default for local runs). real: BFL / Gemini / Anthropic with the keys below.
+    provider-mode: ${DESIGN_PROVIDER_MODE:stub}
+    providers:
+      free: gemini
+      pro: bfl-kontext-pro
+    gemini:
+      model: gemini-3.1-flash-lite-image
+      api-key: ${GEMINI_API_KEY:}
+    bfl:
+      model: flux-kontext-pro
+      base-url: https://api.bfl.ai
+      api-key: ${BFL_API_KEY:}
+      timeout: 120s
+    llm:
+      model: claude-haiku-5-5
+      effort: low
+      timeout: 60s
+      api-key: ${ANTHROPIC_API_KEY:}   # without a key (or in stub mode) the wishes text is ignored
+    stub:
+      delay: 2s
+    plans:
+      free: { generations-per-month: 3, max-active: 1 }
+      pro: { generations-per-period: 50, period-days: 30, max-active: 2, price-kzt: 2990 }
+    rate-limit: { max: 10, window: 1h }
+    watchdog: { processing-timeout: 5m, queued-timeout: 15m, rate: 60000 }
+    # TZ-10: estimate by the generated design
+    estimate:
+      reserve-pct: 10
+      accuracy-pct: 15
+      default-city: Алматы
+      door: { width-m: 0.8, height-m: 2.0 }
+      window: { width-m: 1.5, height-m: 1.5 }
+      apron-height-m: 0.6
+      rate-limit: { max: 60, window: 1h }
+      parser:
+        min-sources: 2
+        max-age: 90d
+        review-change-pct: 40
+  payments:
+    # DIRECT: customer pays the brigade directly, platform records payment facts.
+    # ESCROW: Kaspi invoices + webhooks (kept for a future bank partnership).
+    mode: ${PAYMENTS_MODE:DIRECT}
+    reminders:
+      rate: 3600000               # scheduler period, ms
+      due-reminder-after: 3d      # customer: payment is DUE longer than this
+      confirm-reminder-after: 3d  # brigade: payment is MARKED_PAID longer than this
+      repeat-interval: 1d         # not more often than once per interval
+    auto-confirm:
+      enabled: true
+      rate: 3600000               # scheduler period, ms
+      after: 7d                   # silence after "Paid" before auto-confirmation
+      warn-before: 1d             # warn the brigade this long before auto-confirmation
+
+app:
+  scheduling:
+    publication-expiry-rate: 3600000   # TZ-4: expiry of order publications, ms
+
+# Kaspi Integration (ESCROW mode only)
+kaspi:
+  webhook:
+    secret: ${KASPI_WEBHOOK_SECRET:dev_kaspi_secret}
+
+# CORS Configuration
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+# Minio Configuration
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  buckets:
+    documents: stroycheck-documents
+    media: stroycheck-media
+    avatars: stroycheck-avatars
+
+
+
+# SMS Configuration
+sms:
+  provider: ${SMS_PROVIDER:stub}  # stub | smsc
+  code-length: 6
+  code-ttl-seconds: 300         
+  max-attempts: 3
+  rate-limit-per-10min: 100
+  smsc:
+    login: ${SMS_SMSC_LOGIN:}
+    password: ${SMS_SMSC_PASSWORD:}
+    base-url: https://smsc.kz/sys/send.php
+    sender: ${SMS_SMSC_SENDER:}
+
+# Email Verification Configuration
+email-verification:
+  enabled: ${EMAIL_VERIFICATION_ENABLED:true}
+  token-ttl-hours: 24
+  resend-limit-per-hour: 3
+  base-url: ${FRONTEND_URL:http://localhost:3000}
+  verify-path: /profile/verify
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+
+
+# Logging
+logging:
+  level:
+    root: INFO
+    kz.stroycheck: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+    org.flywaydb: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] [%X{userId}] %-5level %logger{36} - %msg%n"
