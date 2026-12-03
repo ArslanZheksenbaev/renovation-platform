@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Журнал заказа</title>
+    <style>
+        @page { size: A4 landscape; margin: 12mm; }
+        body { font-family: 'Roboto', sans-serif; font-size: 9px; color: #222; }
+        h1 { font-size: 14px; margin: 0 0 4px; }
+        h2 { font-size: 11px; margin: 14px 0 6px; }
+        p { margin: 0 0 6px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; text-align: left; word-wrap: break-word; }
+        th { background: #f0f0f0; font-weight: normal; }
+        .muted { color: #666; }
+    </style>
+</head>
+<body>
+<h1>Журнал событий заказа «<span th:text="${orderTitle}">Заказ</span>»</h1>
+<p>Договор № <span th:text="${contractNumber}">SC</span>. Сформирован: <span th:text="${generatedAt}">дата</span> (Asia/Almaty).</p>
+<p class="muted">
+    Записи журнала добавляются приложением StroyCheck KZ в момент действия и не могут быть изменены или удалены
+    (защита на уровне базы данных).
+</p>
+
+<h2>1. Договор: согласование и подписание</h2>
+<p th:if="${contractRows.isEmpty()}" class="muted">Записей нет.</p>
+<table th:if="${!contractRows.isEmpty()}">
+    <tr><th style="width: 11%">Время</th><th style="width: 7%">Редакция</th><th style="width: 9%">Кто</th><th style="width: 16%">Действие</th><th>Подробности</th></tr>
+    <tr th:each="r : ${contractRows}">
+        <td th:text="${r.time()}"></td>
+        <td th:text="${r.stage()}"></td>
+        <td th:text="${r.actor()}"></td>
+        <td th:text="${r.event()}"></td>
+        <td th:text="${r.details()}"></td>
+    </tr>
+</table>
+
+<h2>2. Этапы, приёмка, оплаты и споры</h2>
+<p th:if="${events.isEmpty()}" class="muted">Записей нет.</p>
+<table th:if="${!events.isEmpty()}">
+    <tr><th style="width: 11%">Время</th><th style="width: 16%">Этап</th><th style="width: 9%">Кто</th><th style="width: 16%">Событие</th><th>Подробности</th></tr>
+    <tr th:each="r : ${events}">
+        <td th:text="${r.time()}"></td>
+        <td th:text="${r.stage()}"></td>
+        <td th:text="${r.actor()}"></td>
+        <td th:text="${r.event()}"></td>
+        <td th:text="${r.details()}"></td>
+    </tr>
+</table>
+</body>
+</html>
