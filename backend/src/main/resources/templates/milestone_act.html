@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Акт выполненных работ</title>
+    <style>
+        @page { size: A4; margin: 18mm 15mm; }
+        body { font-family: 'Roboto', sans-serif; font-size: 11px; line-height: 1.4; color: #222; }
+        h1 { text-align: center; font-size: 15px; margin: 0 0 4px; }
+        h2 { font-size: 12px; margin: 16px 0 6px; border-bottom: 1px solid #999; padding-bottom: 2px; }
+        .center { text-align: center; }
+        .muted { color: #666; }
+        .small { font-size: 9px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; text-align: left; }
+        th { background: #f0f0f0; font-weight: normal; }
+        .kv td { border: none; padding: 2px 0; }
+        .kv td.k { width: 38%; color: #555; }
+        .warn { color: #a05a00; }
+        .photo { display: inline-block; width: 31%; margin: 0 1% 8px 0; vertical-align: top; page-break-inside: avoid; }
+        .photo img { width: 100%; border: 1px solid #ccc; }
+        .noimg { border: 1px dashed #bbb; padding: 30px 4px; text-align: center; color: #888; }
+        .hash { font-size: 7px; word-wrap: break-word; color: #555; }
+        .signatures td { border: none; width: 50%; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>АКТ ВЫПОЛНЕННЫХ РАБОТ № <span th:text="${act.number()}">SC-2026-000001-1</span></h1>
+<p class="center">
+    к договору строительного подряда
+    <span th:if="${act.contractNumber() != null}">№ <span th:text="${act.contractNumber()}">SC</span>
+        <span th:if="${act.contractDate() != null}"> от <span th:text="${act.contractDate()}">01.01.2026</span></span></span>
+    <span th:if="${act.contractNumber() == null}">(подписанный договор отсутствует)</span>
+    <br/>Дата составления: <span th:text="${act.date()}">01.01.2026</span>
+</p>
+
+<h2>1. Стороны</h2>
+<table class="kv">
+    <tr><td class="k">Заказчик</td>
+        <td><span th:text="${act.customerName()}">ФИО</span>, ИИН <span th:text="${act.customerIin() ?: '—'}">ИИН</span></td></tr>
+    <tr><td class="k">Подрядчик</td>
+        <td><span th:text="${act.brigadeName()}">ФИО</span>, ИИН <span th:text="${act.brigadeIin() ?: '—'}">ИИН</span></td></tr>
+    <tr><td class="k">Заказ</td><td th:text="${act.orderTitle()}">Заказ</td></tr>
+    <tr><td class="k">Адрес объекта</td><td th:text="${act.workAddress() ?: '—'}">Адрес</td></tr>
+</table>
+
+<h2>2. Этап</h2>
+<table class="kv">
+    <tr><td class="k">Этап</td>
+        <td><span th:text="${act.stageIndex()}">1</span>. <span th:text="${act.stageTitle()}">Этап</span></td></tr>
+    <tr th:if="${act.stageDescription() != null}"><td class="k">Описание</td><td th:text="${act.stageDescription()}"></td></tr>
+    <tr><td class="k">Срок по договору</td><td th:text="${act.dueDate() ?: 'не установлен'}">—</td></tr>
+    <tr><td class="k">Сдан подрядчиком</td><td th:text="${act.submittedAt() ?: '—'}">—</td></tr>
+    <tr><td class="k">Принят</td><td th:text="${act.confirmedAt() ?: '—'}">—</td></tr>
+    <tr><td class="k">Сумма по договору</td><td th:text="${act.contractAmount()}">—</td></tr>
+    <tr><td class="k">Сумма к оплате</td>
+        <td><strong th:text="${act.payableAmount()}">—</strong>
+            <span th:if="${act.amountChanged()}" class="warn"> (изменена решением по спору)</span></td></tr>
+    <tr th:if="${act.disputeNote() != null}"><td class="k">Решение по спору</td><td th:text="${act.disputeNote()}"></td></tr>
+</table>
+
+<h2>3. Критерии приёмки</h2>
+<table>
+    <tr><th style="width: 5%">№</th><th>Критерий</th><th style="width: 15%">Результат</th><th style="width: 28%">Комментарий</th></tr>
+    <tr th:each="c, i : ${act.criteria()}">
+        <td th:text="${i.count}">1</td>
+        <td><span th:text="${c.text()}">Критерий</span><span th:if="${c.photoRequired()}" class="muted"> (с фото)</span></td>
+        <td th:text="${c.result()}">выполнен</td>
+        <td th:text="${c.comment() ?: ''}"></td>
+    </tr>
+</table>
+<p class="muted">Циклов доработки: <span th:text="${act.reworkCount()}">0</span></p>
+
+<h2>4. Фотоотчёт</h2>
+<p th:if="${act.photos().isEmpty()}" class="muted">Фото не приложены.</p>
+<div>
+    <div class="photo" th:each="p, i : ${act.photos()}">
+        <img th:if="${p.thumbnail() != null}" th:src="${p.thumbnail()}" alt="фото"/>
+        <div th:if="${p.thumbnail() == null}" class="noimg">превью недоступно</div>
+        <div class="small">
+            <div>Фото <span th:text="${i.count}">1</span><span th:if="${p.criterion() != null}">: <span th:text="${p.criterion()}"></span></span></div>
+            <div>Снято: <span th:text="${p.takenAt() ?: '—'}">—</span></div>
+            <div>Загружено: <span th:text="${p.uploadedAt() ?: '—'}">—</span></div>
+            <div th:if="${p.warning() != null}" class="warn" th:text="${'Внимание: ' + p.warning()}"></div>
+            <div class="hash" th:text="${'SHA-256: ' + (p.sha256() ?: '—')}">hash</div>
+        </div>
+    </div>
+</div>
+
+<h2>5. Приёмка</h2>
+<p th:text="${act.acceptanceText()}">Заказчиком в приложении</p>
+<p>
+    Работы по этапу выполнены и приняты. Факты сдачи, проверки и приёмки этапа зафиксированы в журнале событий
+    приложения StroyCheck KZ, который не может быть изменён задним числом.
+</p>
+
+<h2>6. Подписание договора</h2>
+<p th:if="${act.signatures().isEmpty()}" class="muted">Данные SMS-подписи договора отсутствуют.</p>
+<table th:if="${!act.signatures().isEmpty()}">
+    <tr><th>Сторона</th><th>Подписано</th><th>Телефон</th><th>SHA-256 подписанного документа</th></tr>
+    <tr th:each="s : ${act.signatures()}">
+        <td th:text="${s.party()}">Заказчик</td>
+        <td th:text="${s.signedAt()}">дата</td>
+        <td th:text="${s.phone()}">***0000</td>
+        <td class="hash" th:text="${s.documentSha256() ?: '—'}">hash</td>
+    </tr>
+</table>
+
+<table class="signatures">
+    <tr>
+        <td><strong>ЗАКАЗЧИК:</strong><br/><span th:text="${act.customerName()}">ФИО</span></td>
+        <td><strong>ПОДРЯДЧИК:</strong><br/><span th:text="${act.brigadeName()}">ФИО</span></td>
+    </tr>
+</table>
+
+<p class="small muted" style="margin-top: 16px">
+    Акт сформирован автоматически приложением StroyCheck KZ на основании действий сторон в приложении.
+    Платформа является информационным сервисом и не является стороной договора подряда.
+</p>
+
+</body>
+</html>
