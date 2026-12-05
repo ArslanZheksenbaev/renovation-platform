@@ -1,0 +1,87 @@
+.drop {
+    width: 100%;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface-subtle);
+    padding: var(--space-xl) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    text-align: center;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.drop:hover,
+.dropActive {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+}
+
+.dropTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.files {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.file {
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.thumb,
+.pdf {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.pdf {
+    background: var(--danger-light);
+    color: var(--on-danger-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fileName {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.remove {
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+}
+
+.remove:hover {
+    color: var(--danger);
+    background: var(--danger-light);
+}
+
+.list {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-size: 13px;
+}

@@ -1,0 +1,49 @@
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-width: 560px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.value {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    font-weight: 600;
+}
+
+.codeBlock {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.linkBtn {
+    align-self: flex-start;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: var(--primary);
+    cursor: pointer;
+    font: inherit;
+}
+
+.linkBtn:disabled {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
