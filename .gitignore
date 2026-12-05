@@ -46,3 +46,9 @@ pwa/public/sw.js.map
 pwa/public/workbox-*.js
 pwa/public/worker-*.js
 pwa/public/swe-worker-*.js
+
+
+# local folders
+/prototype
+/diagrams
+/config
