@@ -1,0 +1,246 @@
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.toolbarRight {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.search svg {
+    position: absolute;
+    left: 10px;
+    pointer-events: none;
+}
+
+.search input,
+.select {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.search input {
+    width: 240px;
+    padding-left: 32px;
+}
+
+.search input:focus,
+.select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.emptyCard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+/* ─── Order card ─────────────────────────────────────────── */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    transition: border-color var(--transition-fast);
+}
+
+.card:hover {
+    border-color: var(--primary);
+}
+
+.cardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+}
+
+.cardMain {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+}
+
+.cardMeta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.cardMeta .mono {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cardTitle:hover {
+    color: var(--primary-light);
+}
+
+.cardSub {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.cardSide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+    flex-shrink: 0;
+}
+
+.amount {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.party {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.party > div {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 10px !important;
+}
+
+.partyMuted {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.progress {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--divider);
+}
+
+.action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+}
+
+.actionText {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.actionText svg {
+    flex-shrink: 0;
+}
+
+.actionInfo {
+    background: var(--info-light);
+    color: var(--on-info-bg);
+}
+
+.actionWarning {
+    background: var(--warning-light);
+    color: var(--on-warning-bg);
+}
+
+.actionDanger {
+    background: var(--danger-light);
+    color: var(--on-danger-bg);
+}
+
+.actionSuccess {
+    background: var(--success-light);
+    color: var(--on-success-bg);
+}
+
+.actionNeutral {
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--divider);
+}
+
+@media (max-width: 768px) {
+    .cardTop,
+    .action {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cardSide {
+        align-items: flex-start;
+    }
+
+    .progress {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbarRight,
+    .search,
+    .search input {
+        width: 100%;
+    }
+}
+
+.unreadChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--danger-light);
+    color: var(--on-danger-bg);
+    font-size: 12px;
+    font-weight: 600;
+}

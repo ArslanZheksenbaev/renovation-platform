@@ -1,0 +1,19 @@
+.form { display: flex; flex-direction: column; gap: var(--space-lg); min-width: 0; }
+.counter { text-align: right; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.more { display: flex; justify-content: center; margin-top: var(--space-md); }
+.submit { display: flex; flex-direction: column; gap: var(--space-sm); }
+
+.detailGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.params { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 6px var(--space-md); font-size: 14px; margin: 0; }
+.params dt { color: var(--text-secondary); }
+.params dd { margin: 0; overflow-wrap: anywhere; }
+.notInCatalog { margin: 0; padding-left: 20px; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: flex-end; }
+.grow { flex: 1 1 220px; min-width: 0; }
+@media (max-width: 520px) {
+    .params { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .params dd { margin-bottom: 8px; }
+}
+
+.offline { margin-bottom: var(--space-md); }

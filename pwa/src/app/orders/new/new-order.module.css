@@ -1,0 +1,386 @@
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-md);
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: var(--space-md);
+    align-items: start;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.footerRight {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.toggle {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+}
+
+.toggle button {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.toggle .toggleOn {
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.milestones {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.milestone {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.milestoneOpen {
+    border-color: var(--primary);
+}
+
+.milestoneHead {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto 56px;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 12px var(--space-md);
+    text-align: left;
+    background: var(--surface);
+}
+
+.milestoneHead:hover {
+    background: var(--surface-subtle);
+}
+
+.num {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-full);
+    background: var(--primary-tint);
+    color: var(--on-primary-tint);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mTitle {
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.warnTag {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    background: var(--warning-light);
+    color: var(--on-warning-bg);
+}
+
+.mAmount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.mShare {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.milestoneBody {
+    padding: var(--space-md);
+    border-top: 1px solid var(--divider);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.moveBtns {
+    display: flex;
+    gap: 2px;
+    padding-top: 24px;
+}
+
+.label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px var(--space-md);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.totalOk {
+    background: var(--success-light);
+    color: var(--on-success-bg);
+}
+
+.totalWarn {
+    background: var(--warning-light);
+    color: var(--on-warning-bg);
+}
+
+.inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.inline input {
+    accent-color: var(--primary);
+}
+
+.brigades {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm);
+}
+
+.brigade {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    text-align: left;
+}
+
+.brigade:hover {
+    border-color: var(--primary);
+}
+
+.brigadeOn {
+    border: 2px solid var(--primary);
+    padding: calc(var(--space-md) - 1px);
+    background: var(--primary-tint);
+}
+
+.brigadeText {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+.brigadeName {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.verified {
+    color: var(--success);
+}
+
+.star {
+    color: var(--accent);
+    fill: var(--accent);
+    vertical-align: -1px;
+}
+
+.specs {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.check {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.checkOn {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.dl {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: var(--space-sm) var(--space-md);
+    font-size: 14px;
+}
+
+.dl dt {
+    color: var(--text-secondary);
+}
+
+.dl dd {
+    font-weight: 500;
+}
+
+.totalValue {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600 !important;
+}
+
+.reviewList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.reviewList li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.reviewRow {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: 14px;
+}
+
+.strong {
+    font-weight: 600;
+}
+
+.link {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .grid2,
+    .grid3,
+    .brigades,
+    .dl {
+        grid-template-columns: 1fr;
+    }
+
+    .milestoneHead {
+        grid-template-columns: 28px 1fr auto;
+    }
+
+    .mShare,
+    .warnTag {
+        display: none;
+    }
+
+    .moveBtns {
+        padding-top: 0;
+    }
+
+    .footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+}
+
+/* ─── Способ поиска бригады ───────────────────────────────── */
+.modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.mode {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    text-align: left;
+    color: var(--text-secondary);
+}
+
+.mode:hover {
+    border-color: var(--primary);
+}
+
+.modeOn {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+    color: var(--primary);
+}
+
+.modeText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+@media (max-width: 720px) {
+    .modes {
+        grid-template-columns: 1fr;
+    }
+}

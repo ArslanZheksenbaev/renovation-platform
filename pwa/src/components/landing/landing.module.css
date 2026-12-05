@@ -1,0 +1,847 @@
+/* Лендинг: только токены из globals.css (ТЗ-11, п. 3.1) */
+
+.page {
+    /* высота шапки: padding 12*2 + логотип 36 + граница 1 */
+    --landing-header: 61px;
+    display: flex;
+    flex-direction: column;
+}
+
+.wrap {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.section {
+    padding: var(--space-section) 0 0;
+}
+
+.anchor {
+    scroll-margin-top: var(--landing-header);
+}
+
+.sectionHead {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.sectionHeadRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+.h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 700;
+    letter-spacing: -0.25px;
+    text-wrap: balance;
+}
+
+.h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+.lead {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+}
+
+/* ─── Hero ───────────────────────────────────────────────── */
+.hero {
+    padding-top: var(--landing-header);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.heroSticky {
+    width: 100%;
+}
+
+.heroInner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--container-padding);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+.heroStage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.heroText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.heroBadge {
+    align-self: flex-start;
+    white-space: normal;
+}
+
+.heroTitle {
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 56px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    text-wrap: balance;
+}
+
+.heroLead {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--text-secondary);
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+.heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.heroBrigade {
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+[data-theme='dark'] .heroBrigade {
+    color: var(--on-primary-tint);
+}
+
+.heroBrigade:hover {
+    text-decoration: underline;
+}
+
+.heroChecks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.heroChecks span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.heroChecks svg {
+    color: var(--success);
+}
+
+/* Сцена: фиксированное соотношение сторон, без layout shift */
+.scene {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.sceneSkeleton {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--surface-subtle), var(--surface-muted));
+}
+
+.poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.posterDark {
+    display: none;
+}
+
+[data-theme='dark'] .posterLight {
+    display: none;
+}
+
+[data-theme='dark'] .posterDark {
+    display: block;
+}
+
+.stagePanel {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.stagePanelTitle {
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+.stageList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.stageItem {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    font-size: 13px;
+}
+
+.stageItemActive {
+    background: var(--surface-muted);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.stageNum {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    background: var(--primary-tint);
+    color: var(--on-primary-tint);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stageName {
+    font-weight: 500;
+}
+
+.progress {
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--success);
+    border-radius: var(--radius-full);
+    transition: width 120ms linear;
+}
+
+.progressMeta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ─── Cards / grids ──────────────────────────────────────── */
+.grid {
+    display: grid;
+    gap: var(--space-md);
+    list-style: none;
+}
+
+.grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg);
+}
+
+.grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.grid5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.cardTitle {
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+}
+
+.cardText {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+}
+
+.stepNum {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--primary-tint);
+    color: var(--on-primary-tint);
+    font-family: var(--font-display);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stepNumLast {
+    background: var(--success-light);
+    color: var(--on-success-bg);
+}
+
+.trustIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-tint);
+    color: var(--on-primary-tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ─── Product / design shots ─────────────────────────────── */
+.shots {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    justify-items: center;
+}
+
+.shotsStage {
+    position: relative;
+    width: 100%;
+    perspective: 1400px;
+}
+
+.shotsTilt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.shotFigure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: center;
+    min-width: 0;
+}
+
+.shotMain {
+    width: 100%;
+}
+
+.shotPhone {
+    width: 100%;
+    max-width: 240px;
+}
+
+.shotList {
+    width: 100%;
+    max-width: 960px;
+}
+
+.caption {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.frame {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.frameDesktop {
+    border-radius: var(--radius-md);
+}
+
+.frameMobile {
+    border-radius: var(--radius-lg);
+    border-width: 6px;
+    border-color: var(--primary-dark);
+}
+
+.frameCard {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.frameImg {
+    position: relative;
+    width: 100%;
+    background: var(--surface-subtle);
+}
+
+.frameImg img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.frameSecondary {
+    opacity: 0.85;
+}
+
+.frameAddress {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--space-sm);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.frameBar {
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface-muted);
+    border-bottom: 1px solid var(--border);
+}
+
+.frameBar i {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--border);
+}
+
+
+.designGrid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-xl);
+    align-items: center;
+}
+
+.designText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+}
+
+.designShots {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-width: 0;
+}
+
+.checkList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.checkList li {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: flex-start;
+}
+
+.checkList svg {
+    color: var(--success);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.disclaimer {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ─── Audiences / CTA / links ────────────────────────────── */
+.audience {
+    gap: var(--space-md);
+    padding: var(--space-xl);
+}
+
+.audienceAction {
+    margin-top: auto;
+}
+
+.cta {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.ctaIcon {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+[data-theme='dark'] .ctaIcon {
+    color: var(--on-primary-tint);
+}
+
+.ctaText {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.ctaActions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.links {
+    margin-top: var(--space-section);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.linksInner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: var(--space-md) var(--container-padding);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.linksInner a {
+    color: var(--text-secondary);
+}
+
+.linksInner a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1180px) {
+    .grid5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .designGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding-top: var(--space-2xl);
+    }
+
+    .heroTitle {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    .h2 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .grid2,
+    .grid3,
+    .grid4,
+    .grid5 {
+        grid-template-columns: 1fr;
+    }
+
+    .sectionHeadRow {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ─── Product shots: композиция с перекрытием только на десктопе ─── */
+@media (min-width: 1024px) {
+    .shotsTilt {
+        display: block;
+        position: relative;
+        padding-bottom: 0;
+    }
+
+    .shotMain {
+        width: 78%;
+    }
+
+    .shotPhone {
+        position: absolute;
+        right: 2%;
+        top: 14%;
+        width: 21%;
+        max-width: none;
+        z-index: 2;
+    }
+
+    .shotList {
+        width: 70%;
+        max-width: none;
+        margin-top: var(--space-xl);
+        margin-left: 0;
+    }
+}
+
+/* ─── Hero desktop: sticky-кадр, стройка ведётся скроллом ─── */
+@media (min-width: 1024px) {
+    .heroInner {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+
+    .heroStage {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .heroStage .scene {
+        flex: 1 1 0;
+        min-width: 0;
+        aspect-ratio: 5 / 4;
+        width: auto;
+    }
+
+    .heroStage .stagePanel {
+        flex: 0 0 240px;
+        width: 240px;
+    }
+
+    .heroPinned {
+        height: 400vh;
+        padding-top: 0;
+    }
+
+    .heroPinned .heroSticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding-top: var(--landing-header);
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .heroPinned .heroInner {
+        padding-top: var(--space-lg);
+        padding-bottom: var(--space-lg);
+    }
+
+    .heroPinned .heroTitle {
+        font-size: 44px;
+        line-height: 52px;
+    }
+}
+
+/* ─── Как это работает: прогресс по скроллу ─── */
+.how {
+    position: relative;
+}
+
+.howList {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-md);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.howTrackH,
+.howTrackV {
+    background: var(--border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.howTrackH {
+    height: 3px;
+    margin-bottom: var(--space-md);
+}
+
+.howTrackV {
+    display: none;
+}
+
+.howFillH,
+.howFillV {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    will-change: transform;
+}
+
+.howFillH {
+    transform-origin: left center;
+}
+
+.howFillV {
+    transform-origin: center top;
+}
+
+.howItem {
+    border-color: var(--border);
+    transition: border-color var(--transition-base);
+}
+
+.howItemActive {
+    border-color: var(--accent);
+}
+
+.stepNum {
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.stepNumActive {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.stepNumDone {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 0 0 1px var(--primary-light);
+}
+
+@media (max-width: 1180px) {
+    .howList {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .howTrackH {
+        display: none;
+    }
+
+    .howTrackV {
+        display: block;
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        bottom: 16px;
+        width: 2px;
+    }
+
+    .howItem {
+        position: relative;
+        background: none;
+        border: none;
+        box-shadow: none;
+        padding: 0 0 var(--space-lg) 52px;
+    }
+
+    .howItem:last-child {
+        padding-bottom: 0;
+    }
+
+    .howItem .stepNum {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .howItemActive .stepNum {
+        box-shadow: 0 0 0 4px var(--surface-muted);
+    }
+}
+
+.brigadeCell {
+    display: flex;
+}
+
+.brigadeCell > * {
+    flex: 1;
+    min-width: 0;
+}

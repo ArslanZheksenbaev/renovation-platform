@@ -1,0 +1,238 @@
+.row {
+    display: flex;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.rowMine {
+    justify-content: flex-end;
+}
+
+.bubble {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: min(80%, 520px);
+    min-width: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.bubbleMine {
+    background: var(--primary-light);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.bubbleTheirs {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+.sender {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-light);
+    overflow-wrap: anywhere;
+}
+
+.text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.time {
+    align-self: flex-end;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    width: min(260px, 70vw);
+}
+
+.photosOne {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(280px, 70vw);
+}
+
+.photo {
+    display: block;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+}
+
+.photosOne .photo {
+    aspect-ratio: 4 / 3;
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.day {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 2px;
+}
+
+.day span {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface-muted);
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+}
+
+/* ─── Composer ───────────────────────────────────────────── */
+.composer {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--container-padding);
+    padding-bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    min-width: 0;
+}
+
+.composerBanner {
+    min-width: 0;
+}
+
+.composerRow {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-sm);
+    min-width: 0;
+}
+
+.input {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    max-height: 144px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 16px; /* без автозума в iOS */
+    line-height: 1.4;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-y: auto;
+}
+
+.input:focus {
+    outline: 2px solid var(--primary-light);
+    outline-offset: -1px;
+}
+
+.iconBtn,
+.sendBtn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.iconBtn {
+    width: 44px;
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
+}
+
+.sendBtn {
+    padding: 0 16px;
+    background: var(--primary-light);
+    border-color: var(--primary-light);
+    color: #fff;
+}
+
+.iconBtn:disabled,
+.sendBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.previews {
+    display: flex;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.preview {
+    position: relative;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface-muted);
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.previewRemove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-full);
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    cursor: pointer;
+}
+
+@media (max-width: 640px) {
+    .sendLabel {
+        display: none;
+    }
+
+    .sendBtn {
+        width: 44px;
+        padding: 0;
+    }
+
+    .bubble {
+        max-width: 88%;
+    }
+}

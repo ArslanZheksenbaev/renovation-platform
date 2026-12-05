@@ -29,3 +29,20 @@ replay_pid*
 .env
 application-local.yml
 *.key
+
+# Build output
+target/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env.*
+!.env.example
+
+# Generated PWA service worker files
+pwa/public/sw.js
+pwa/public/sw.js.map
+pwa/public/workbox-*.js
+pwa/public/worker-*.js
+pwa/public/swe-worker-*.js

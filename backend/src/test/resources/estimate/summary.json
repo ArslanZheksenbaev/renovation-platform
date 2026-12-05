@@ -1,0 +1,66 @@
+{
+  "laminate": {
+    "median": 5330.01,
+    "mean": 6701.006,
+    "min": 4390.0,
+    "max": 12020.02,
+    "cv_across_sites": 0.46432473064662005,
+    "n_sources": 5,
+    "n_products": 101,
+    "n_after_outliers": 99,
+    "per_site_median": {
+      "12kz": 5330.01,
+      "akvilon": 6850.0,
+      "kz-tnp": 4390.0,
+      "megastroy": 12020.02,
+      "stroydecor": 4915.0
+    }
+  },
+  "paint": {
+    "median": 1536.25,
+    "mean": 1769.9550000000002,
+    "min": 1455.56,
+    "max": 2318.0550000000003,
+    "cv_across_sites": 0.2691480988059059,
+    "n_sources": 3,
+    "n_products": 29,
+    "n_after_outliers": 27,
+    "per_site_median": {
+      "12kz": 1455.56,
+      "akvilon": 1536.25,
+      "megastroy": 2318.0550000000003
+    }
+  },
+  "porcelain_tile": {
+    "median": 8300.0,
+    "mean": 8493.441666666668,
+    "min": 6190.045,
+    "max": 10990.28,
+    "cv_across_sites": 0.283272321083397,
+    "n_sources": 3,
+    "n_products": 44,
+    "n_after_outliers": 42,
+    "per_site_median": {
+      "12kz": 6190.045,
+      "akvilon": 8300.0,
+      "megastroy": 10990.28
+    }
+  },
+  "wallpaper": {
+    "median": 933.96,
+    "mean": 862.218,
+    "min": 277.39,
+    "max": 1194.03,
+    "cv_across_sites": 0.40179178739439725,
+    "n_sources": 5,
+    "n_products": 85,
+    "n_after_outliers": 85,
+    "per_site_median": {
+      "12kz": 1009.25,
+      "akvilon": 933.96,
+      "kz-tnp": 896.46,
+      "megastroy": 1194.03,
+      "stroydecor": 277.39
+    }
+  }
+}

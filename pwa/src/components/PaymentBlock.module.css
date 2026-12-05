@@ -1,0 +1,152 @@
+.amountRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.amount {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.details {
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.strong {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+.requisites {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.requisite {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: 12px var(--space-md);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+}
+
+.requisite > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.reqLabel {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+}
+
+.success {
+    background: var(--success) !important;
+    color: #fff !important;
+}
+
+.success:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.method {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 12px var(--space-md);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.method input {
+    accent-color: var(--primary);
+}
+
+.methodActive {
+    border-color: var(--primary);
+    background: var(--primary-tint);
+}
+
+.drop {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    background: var(--surface-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--primary);
+}
+
+.drop:hover {
+    border-color: var(--primary);
+}
+
+.drop input {
+    display: none;
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}

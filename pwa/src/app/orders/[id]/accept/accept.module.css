@@ -1,0 +1,63 @@
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: calc(-1 * var(--space-md));
+}
+
+.back:hover {
+    color: var(--primary-light);
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-sm);
+    font-size: 14px;
+}
+
+.strong {
+    font-weight: 600;
+}
+
+.amount {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.stage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: 12px var(--space-md);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.criteria {
+    padding-left: 18px;
+    color: var(--text-secondary);
+}
+
+.terms {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.note {
+    font-size: 12px;
+    color: var(--on-warning-bg);
+}
