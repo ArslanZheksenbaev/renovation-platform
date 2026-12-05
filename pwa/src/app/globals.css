@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap');
+
+/*
+ * StroyCheck KZ design system (design/mockup/.../stroycheck_kz_design_system.md).
+ * Corporate / documentary: strict hierarchy, thin borders, soft shadows, accent only for the main CTA.
+ * Old variable names (--success-light, --text-secondary, …) are kept: every CSS module uses them.
+ */
+:root {
+  /* Brand */
+  --primary: #1E3A5F;
+  --on-primary: #FFFFFF;
+  --primary-light: #2E5A9C;
+  --primary-dark: #0F2040;
+  --primary-tint: #EBF1FF;
+  --on-primary-tint: #1E3A5F;
+
+  --accent: #F5A623;
+  --on-accent: #1A202C;
+  --accent-light: #FFD080;
+  --accent-dark: #C47D00;
+
+  /* Semantic (status badges and banners only) */
+  --success: #27AE60;
+  --success-light: #EAFAF1;
+  --on-success-bg: #186A3B;
+  --danger: #E74C3C;
+  --danger-light: #FDEDEC;
+  --on-danger-bg: #922B21;
+  --warning: #F39C12;
+  --warning-light: #FEF9E7;
+  --on-warning-bg: #7E5109;
+  --info: #2980B9;
+  --info-light: #EBF5FB;
+  --on-info-bg: #1B4F72;
+
+  /* Neutrals */
+  --background: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-subtle: #F8FAFC;
+  --surface-muted: #EDF2F7;
+  --on-surface-muted: #626F83;
+  --border: #E2E8F0;
+  --divider: #EDF2F7;
+
+  /* Text */
+  --text-primary: #1A202C;
+  --text-secondary: #5A677A;
+  --text-muted: #64748B;
+
+  /* Typography */
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing (4/8 grid) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-section: 64px;
+  --container: 1280px;
+  --container-doc: 1200px;
+  --container-padding: 32px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 32, 64, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 32, 64, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 32, 64, 0.14);
+
+  /* Shapes */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --transition-fast: 120ms ease-out;
+  --transition-base: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary-tint: #1E2F4D;
+  --on-primary-tint: #BFD3F5;
+  --success-light: #12352A;
+  --on-success-bg: #7FD8A4;
+  --danger-light: #3B1E22;
+  --on-danger-bg: #F5A39A;
+  --warning-light: #3A2E12;
+  --on-warning-bg: #F7C873;
+  --info-light: #13304A;
+  --on-info-bg: #8CC4EB;
+
+  --background: #0F172A;
+  --surface: #1E293B;
+  --surface-subtle: #162032;
+  --surface-muted: #263349;
+  --on-surface-muted: #94A3B8;
+  --border: #334155;
+  --divider: #293548;
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: inherit;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  outline: none;
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--primary-tint);
+}
+
+/* ─── Layout primitives ──────────────────────────────────────── */
+
+/* Page content container: 1280px, 32px side padding (24px below 1024px, 16px on phones) */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.container-doc {
+  max-width: var(--container-doc);
+}
+
+.container-narrow {
+  max-width: 880px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --container-padding: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --container-padding: 16px;
+  }
+
+  .container {
+    padding-top: var(--space-lg);
+    gap: var(--space-lg);
+  }
+}
+
+/* ─── Typography helpers ─────────────────────────────────────── */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ─── Motion (restrained, only colour / opacity / transform) ─── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in,
+.slide-up,
+.scale-in {
+  animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.card-hover {
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card-hover:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

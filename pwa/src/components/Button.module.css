@@ -1,0 +1,112 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-family: var(--font-body);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.button svg {
+    flex-shrink: 0;
+}
+
+.sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.md {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.lg {
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.primary {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.primary:hover:not(:disabled) {
+    background: var(--primary-light);
+}
+
+.accent {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-sm);
+}
+
+.accent:hover:not(:disabled) {
+    background: var(--accent-light);
+}
+
+.secondary {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.secondary:hover:not(:disabled) {
+    background: var(--surface-subtle);
+}
+
+.ghost {
+    color: var(--primary);
+}
+
+[data-theme='dark'] .ghost {
+    color: var(--on-primary-tint);
+}
+
+.ghost:hover:not(:disabled) {
+    background: var(--primary-tint);
+}
+
+.danger {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--on-danger-bg);
+}
+
+.danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #fff;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button[aria-busy='true'] {
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
