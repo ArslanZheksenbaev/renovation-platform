@@ -1,0 +1,172 @@
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.cardStale {
+    opacity: 0.65;
+    background: var(--background);
+}
+
+.head {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.headText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+a.name:hover {
+    color: var(--primary-light);
+}
+
+.verified {
+    color: var(--primary-light);
+}
+
+.star {
+    color: var(--accent);
+    vertical-align: -2px;
+}
+
+.meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.badges {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.agree {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    background: var(--success-light);
+    color: var(--on-success-bg);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.comment {
+    padding: 10px 12px;
+    border-left: 3px solid var(--border);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: pre-wrap;
+}
+
+.foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.reason {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.modalBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+/* Сравнение «было → стало» */
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--background);
+}
+
+.rowChanged {
+    background: var(--warning-light);
+}
+
+.rowTitle {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rowAmount {
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.rowMeta {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.old {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-right: 6px;
+}
