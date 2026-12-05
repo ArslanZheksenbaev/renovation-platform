@@ -1,0 +1,179 @@
+.banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    padding: var(--space-md) var(--container-padding);
+    padding-bottom: calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(15, 32, 64, 0.1);
+    animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.bannerInner {
+    position: relative;
+    max-width: var(--container);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding-right: 32px;
+}
+
+.bannerBody {
+    min-width: 0;
+}
+
+.bannerTitle {
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.bannerText {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.bannerText a,
+.catText a {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+[data-theme='dark'] .bannerText a,
+[data-theme='dark'] .catText a {
+    color: var(--on-primary-tint);
+}
+
+.bannerActions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+}
+
+.settingsLink {
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-light);
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+[data-theme='dark'] .settingsLink {
+    color: var(--on-primary-tint);
+}
+
+.close {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+.close:hover {
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+}
+
+/* ─── Модалка ───────────────────────────────────────────── */
+.category {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--divider);
+}
+
+.catTitle {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.catText {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.modalActions {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+    transition: background-color var(--transition-fast);
+}
+
+.switchOn {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.switch:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-full);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast);
+}
+
+.switchOn .knob {
+    transform: translateX(20px);
+}
+
+@media (max-width: 900px) {
+    .bannerInner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-sm);
+    }
+
+    .bannerActions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .banner {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+    }
+
+    .bannerActions > button:not(.settingsLink),
+    .bannerActions > a {
+        flex: 1 1 auto;
+    }
+}

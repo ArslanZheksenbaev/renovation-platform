@@ -1,0 +1,154 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 32, 64, 0.45);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    animation: overlayIn 150ms ease-out;
+}
+
+@keyframes overlayIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sm {
+    max-width: 420px;
+}
+
+.md {
+    max-width: 560px;
+}
+
+.lg {
+    max-width: 760px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-lg) 0;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.closeBtn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.closeBtn:hover {
+    background: var(--surface-subtle);
+    color: var(--text-primary);
+}
+
+.body {
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.confirmMessage {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-secondary);
+}
+
+.confirmActions {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: var(--space-sm);
+}
+
+.confirmBtn,
+.cancelBtn {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.confirmBtnPrimary {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.confirmBtnPrimary:hover:not(:disabled) {
+    background: var(--primary-light);
+}
+
+.confirmBtnDanger {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--on-danger-bg);
+}
+
+.confirmBtnDanger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #fff;
+}
+
+.cancelBtn {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.cancelBtn:hover:not(:disabled) {
+    background: var(--surface-subtle);
+}
+
+.confirmBtn:disabled,
+.cancelBtn:disabled {
+    opacity: 0.5;
+}
+
+@media (max-width: 640px) {
+    .overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .sheet {
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        max-height: 90vh;
+    }
+}
