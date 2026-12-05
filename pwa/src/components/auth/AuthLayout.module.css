@@ -1,0 +1,350 @@
+.layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+}
+
+.brand {
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.logoMark {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoText {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+.brandBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.blueprint {
+    max-width: 320px;
+    border: 1px solid var(--primary-light);
+    border-radius: var(--radius-lg);
+    background: var(--primary-dark);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.bpTitle {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-light);
+    margin-bottom: var(--space-xs);
+}
+
+.bpRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 13px;
+    color: #EBF1FF;
+}
+
+.bpNum {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bpLine {
+    flex: 1;
+    border-bottom: 1px dashed rgba(235, 241, 255, 0.3);
+}
+
+.brandTitle {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--on-primary);
+}
+
+.points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    color: #EBF1FF;
+}
+
+.points li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.points svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.copy {
+    font-size: 13px;
+    color: #EBF1FF;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xl);
+    background: var(--background);
+}
+
+.card {
+    width: 100%;
+    max-width: 448px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.cardWide {
+    max-width: 560px;
+}
+
+/* Shared form parts */
+.head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+.subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.homeLink {
+    display: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.labelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-light);
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--divider);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.dots {
+    display: flex;
+    gap: var(--space-xs);
+    padding-top: 6px;
+}
+
+.dot {
+    width: 32px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+}
+
+.dotOn {
+    background: var(--primary);
+}
+
+.roleCard {
+    text-align: left;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.roleCard:hover {
+    border-color: var(--primary);
+}
+
+.roleCardOn,
+.roleCardOn:hover {
+    border: 2px solid var(--primary);
+    padding: calc(var(--space-lg) - 1px);
+    background: var(--primary-tint);
+}
+
+.roleIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-muted);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.roleCardOn .roleIcon {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.roleTitle {
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.roleText {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--text-secondary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.strength {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.strength span:not(:last-child) {
+    flex: 1;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+}
+
+.consents {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.actionsRow {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.actionsRow > :last-child {
+    flex: 1;
+}
+
+@media (max-width: 1024px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        display: none;
+    }
+
+    .homeLink {
+        display: inline;
+    }
+
+    .main {
+        padding: var(--space-lg);
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .card {
+        padding: var(--space-lg);
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
